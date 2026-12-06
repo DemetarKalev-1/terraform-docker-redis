@@ -16,7 +16,7 @@ docker ps -a --filter name=redis --format 'Containers named redis: {{.Names}}' |
 docker volume ls --filter name=redis-data
 
 echo "Recreating it with terraform apply ..."
-terraform -chdir=terraform apply -auto-approve -input=false
+terraform -chdir=terraform apply -auto-approve -input=false -no-color
 
 for i in $(seq 1 30); do
   [ "$(docker inspect -f '{{.State.Health.Status}}' redis 2>/dev/null)" = "healthy" ] && break
