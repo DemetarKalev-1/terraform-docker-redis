@@ -1,0 +1,16 @@
+# Terraform state, providers and saved plans
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+*.tfvars
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local test output
+*.log
