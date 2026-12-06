@@ -69,7 +69,7 @@ jobs:
       - name: Second terraform plan (expect no changes)
         working-directory: terraform
         run: |
-          terraform plan -input=false -detailed-exitcode | tee ../plan2.log
+          terraform plan -input=false -detailed-exitcode -no-color | tee ../plan2.log
 
       - name: Write job summary
         run: |
@@ -81,11 +81,11 @@ jobs:
             echo '```'
             echo "### Persistence after removing the Redis container"
             echo '```'
-            cat persistence.log
+            grep -E '^(Counter|Removing|No container|DRIVER|local|Recreating|Plan:|Apply complete|Next request|PASS)' persistence.log
             echo '```'
             echo "### Second terraform plan"
             echo '```'
-            tail -n 3 plan2.log
+            grep -E 'No changes|no differences' plan2.log
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
