@@ -99,13 +99,13 @@ jobs:
       - name: terraform destroy
         if: always() && steps.init.outcome == 'success'
         working-directory: terraform
-        run: terraform destroy -input=false -auto-approve | tee ../destroy.log
+        run: terraform destroy -input=false -auto-approve -no-color | tee ../destroy.log
 
       - name: Confirm everything was removed
         if: always() && steps.init.outcome == 'success'
         run: |
           echo "--- terraform destroy result"
-          grep -E 'Destruction complete|Destroy complete' destroy.log | sed 's/\[[0-9;]*m//g' | tee destroy_result.log
+          grep -E 'Destruction complete|Destroy complete' destroy.log | tee destroy_result.log
           echo "--- docker ps -a (no containers expected)"
           docker ps -a
           echo "--- docker volume ls and docker network ls (tfdemo resources gone)"
